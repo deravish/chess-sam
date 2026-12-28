@@ -1,0 +1,15 @@
+{
+  "name": "Szachowa Passa",
+  "short_name": "Szachy",
+  "description": "Szachy po polsku: boty, zadania, otwarcia, trenerzy i motywy z bossami.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef2ef",
+  "theme_color": "#4d7b69",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
