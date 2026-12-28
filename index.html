@@ -65,11 +65,11 @@ img.av{object-fit:cover;border-radius:7px}.avw{flex:none}
 </main><script>
 const BOTS=[100,150,200,250,400,500,700,800,1000,1050,1100,1200,1250,1500,1750,2000,2100,2200,2300,2400,2500,2600,2700,2800,2900,3000];
 const CAT=[['Nowicjusz',100,200],['Amator',250,800],['Mistrz',1000,2100],['Arcymistrz',2200,2900],['Bogowie',3000,3000]];
-// kolejność odblokowywania: FIDE, grudzień 2026
-const GM=[['Le Quang Lim',2731],['Leinier Domingez',2732],['Vishy Ananda',2739],['Jan-Krzysztof Dudek',2740],['Vincent Kejmer',2750],['R. Pragnananda',2751],['Nodirbek Abdusatorow',2751],['Anish Gira',2756],['Alireza Firuzia',2756],['Wesley Soo',2757],['Wei Ji',2758],['Javokhir Sindorov',2782],['Fabiano Karuana',2792],['Hikaru Nakamurra',2792],['Magnus Karlsen',2804],['Legenda: Garri Kasparew (szczyt)',2851]];
+// arcymistrzowie są wymyśleni; kolejność odblokowywania
+const GM=[['Tytus Roszada',2731],['Wanda Widełka',2732],['Bruno Bastion',2739],['Stefan Szpila',2740],['Klara Kontra',2750],['Gustaw Gambit',2751],['Flora Fianchetto',2751],['Zygmunt Zugzwang',2756],['Hektor Huragan',2756],['Maja Manewr',2757],['Olaf Ofiara',2758],['Nina Nokaut',2782],['Leon Labirynt',2792],['Iga Iluzja',2792],['Borys Burza',2804],['Legenda: Wielki Wezyr (szczyt)',2851]];
 const OP=[["Italian Game (Giuoco Piano)","e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4"],["Giuoco Pianissimo","e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 e1g1 e8g8"],["Evans Gambit","e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b4 c2c3 b4a5 d2d4 e5d4"],["Two Knights Defense","e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5"],["Ruy Lopez","e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 c2c3 e8g8"],["Ruy Lopez: Exchange","e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5c6 d7c6 e1g1 f7f6 d2d4 e5d4"],["Scotch Game","e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7"],["Petrov Defense","e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 d6d5 f1d3 b8c6"],["Vienna Game","e2e4 e7e5 b1c3 g8f6 f2f4 d7d5 f4e5 f6e4 g1f3 f8e7"],["King's Gambit","e2e4 e7e5 f2f4 e5f4 g1f3 g7g5 h2h4 g5g4 f3g5 h7h6"],["Four Knights Game","e2e4 e7e5 g1f3 b8c6 b1c3 g8f6 f1b5 f8b4 e1g1 e8g8 d2d3 d7d6"],["Bishop's Opening","e2e4 e7e5 f1c4 g8f6 d2d3 c7c6 g1f3 d7d5 c4b3 f8d6"],["Danish Gambit","e2e4 e7e5 d2d4 e5d4 c2c3 d4c3 f1c4 c3b2 c1b2 d7d5 c4d5 g8f6"],["Sicilian: Najdorf","e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6 c1e3 e7e5 d4b3 c8e6"],["Sicilian: Dragon","e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3 e8g8 d1d2 b8c6"],["Sicilian: Classical","e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 g8f6 b1c3 d7d6 c1g5 e7e6 d1d2 a7a6 e1c1 c8d7"],["Sicilian: Scheveningen","e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 e7e6 f1e2 f8e7 e1g1 e8g8 f2f4 b8c6"],["Sicilian: Taimanov","e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 b8c6 b1c3 d8c7 c1e3 a7a6 d1d2 g8f6 e1c1 f8b4"],["Sicilian: Alapin","e2e4 c7c5 c2c3 g8f6 e4e5 f6d5 d2d4 c5d4 g1f3 b8c6 c3d4 d7d6"],["Sicilian: Closed","e2e4 c7c5 b1c3 b8c6 g2g3 g7g6 f1g2 f8g7 d2d3 d7d6 c1e3 e7e6"],["Smith-Morra Gambit","e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 d7d6 f1c4 e7e6"],["French: Advance","e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 g1f3 d8b6 f1d3 c5d4 c3d4 c8d7"],["French: Tarrasch","e2e4 e7e6 d2d4 d7d5 b1d2 g8f6 e4e5 f6d7 f1d3 c7c5 c2c3 b8c6 g1e2 c5d4"],["French: Exchange","e2e4 e7e6 d2d4 d7d5 e4d5 e6d5 g1f3 g8f6 f1d3 f8d6 e1g1 e8g8"],["French: Classical","e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5 f8e7 e4e5 f6d7 g5e7 d8e7"],["Caro-Kann: Advance","e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 g1f3 e7e6 f1e2 c6c5 c1e3 c5d4 f3d4"],["Caro-Kann: Classical","e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6 h2h4 h7h6 g1f3 b8d7 h4h5 g6h7"],["Caro-Kann: Exchange","e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 f1d3 b8c6 c2c3 g8f6 c1f4 g7g6"],["Caro-Kann: Panov","e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c2c4 g8f6 b1c3 e7e6 g1f3 f8e7"],["Scandinavian Defense","e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6 g1f3 c7c6 f1c4 c8f5"],["Pirc Defense","e2e4 d7d6 d2d4 g8f6 b1c3 g7g6 f2f4 f8g7 g1f3 e8g8 f1d3 b8a6"],["Alekhine Defense","e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3 c8g4 f1e2 e7e6 e1g1 f8e7"],["Modern Defense","e2e4 g7g6 d2d4 f8g7 b1c3 d7d6 c1e3 g8f6 d1d2 e8g8"],["Queen's Gambit Declined","d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 h7h6 g5h4 b7b6"],["Queen's Gambit Accepted","d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 f1c4 c7c5 e1g1 a7a6"],["Slav Defense","d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4 c8f5 e2e3 e7e6 f1c4 f8b4"],["Semi-Slav","d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 e7e6 e2e3 b8d7 f1d3 d5c4 d3c4 b7b5"],["Nimzo-Indian","d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5 g1f3 c7c5 e1g1 b8c6"],["Queen's Indian","d2d4 g8f6 c2c4 e7e6 g1f3 b7b6 g2g3 c8a6 b2b3 f8b4 c1d2 b4e7 f1g2 c7c6"],["King's Indian","d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7"],["Grünfeld Defense","d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 f8g7 g1f3 c7c5 a1b1 e8g8"],["Benoni Defense","d2d4 g8f6 c2c4 c7c5 d4d5 e7e6 b1c3 e6d5 c4d5 d7d6 e2e4 g7g6 g1f3 f8g7 f1e2 e8g8"],["Dutch: Leningrad","d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 c2c4 d7d6"],["London System","d2d4 d7d5 c1f4 g8f6 e2e3 c7c5 c2c3 b8c6 b1d2 e7e6 g1f3 f8d6"],["Colle System","d2d4 d7d5 g1f3 g8f6 e2e3 e7e6 f1d3 c7c5 c2c3 b8c6 b1d2 f8d6"],["Trompowsky Attack","d2d4 g8f6 c1g5 f6e4 g5f4 c7c5 f2f3 d8a5 c2c3 e4f6 d4d5 a5b6"],["Catalan Opening","d2d4 g8f6 c2c4 e7e6 g2g3 d7d5 f1g2 f8e7 g1f3 e8g8 e1g1 d5c4"],["Budapest Gambit","d2d4 g8f6 c2c4 e7e5 d4e5 f6g4 c1f4 b8c6 g1f3 f8b4 b1d2 d8e7"],["English Opening","c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 g2g3 d7d5 c4d5 f6d5 f1g2 d5b6"],["Réti Opening","g1f3 d7d5 c2c4 e7e6 g2g3 g8f6 f1g2 f8e7 e1g1 e8g8 b2b3 c7c5"]];
-const COACH=[['GothamChez',2500], ['Trener Tomek', 400], ['Trenerka Kasia', 500], ['Trener Paweł', 600], ['Trenerka Ania', 750], ['Trenerka Ola', 900], ['Trener Bartek', 1000], ['Trenerka Magda', 1100], ['Trener Janek', 1200], ['Trener Leon', 1300], ['Trenerka Zuzia', 1400], ['Trener Adam', 1500], ['Trenerka Ewa', 1600], ['Trener Igor', 1700], ['Trenerka Maja', 1800], ['Trener Marek', 1900], ['Trener Oskar', 2000], ['Trenerka Nina', 2100], ['Trener Filip', 2300], ['Trener Wiktor', 2850], ['Trener Omega', 3000]].sort((a,b)=>a[1]-b[1]);
-const YT=[['Pan Szach',1000],['Kingscrasher',1100],['Nemska',1200],['Alex Banzia',1250],['Mato Jelich',1300],['Gauri Chez',1350],['Chelsie Monika',1400],['Jerry ChessNetwerk',1450],['Hanging Pawn',1500],['Christian Chirilla',1550],['Anna Kramling',1600],['Andrea Botes',1650],['Alexandra Botes',1700],['Eric Rozen',1750],['Agadmatorr',1800],['Ben Finegolt',1850],['John Bartolomew',1900],['Kostya Kavutsky',1950],['Dina Belenkaja',2000],['Amruta Mokale',2050],['Daniel Kingg',2100],['Sagar Shaw',2150],['Levy Rozmann',2200],['Alejandro Ramires',2250],['Simon Wiliams',2300],['Jan Gustavson',2350],['Vidit Gujrati',2400],['Aman Hamblton',2450],['Eric Hanzen',2500],['Dawid Czerv',2550]];
+const COACH=[['Trener Gambit',2500], ['Trener Tomek', 400], ['Trenerka Kasia', 500], ['Trener Paweł', 600], ['Trenerka Ania', 750], ['Trenerka Ola', 900], ['Trener Bartek', 1000], ['Trenerka Magda', 1100], ['Trener Janek', 1200], ['Trener Leon', 1300], ['Trenerka Zuzia', 1400], ['Trener Adam', 1500], ['Trenerka Ewa', 1600], ['Trener Igor', 1700], ['Trenerka Maja', 1800], ['Trener Marek', 1900], ['Trener Oskar', 2000], ['Trenerka Nina', 2100], ['Trener Filip', 2300], ['Trener Wiktor', 2850], ['Trener Omega', 3000]].sort((a,b)=>a[1]-b[1]);
+const YT=[['Szachowy Kompas',1000],['Pionkowo',1100],['Szachy w Kapciach',1200],['Radio Roszada',1250],['Koń na Planszy',1300],['Baszta Wiedzy',1350],['Gambit o Poranku',1400],['Kanał Kasztelan',1450],['Szachy i Kakao',1500],['Czarne Pole',1550],['Akademia Fortelu',1600],['Turbo Laufer',1650],['Podwójny Atak',1700],['Klub Cykacz',1750],['Królewska Kuchnia',1800],['Debiut Deluxe',1850],['Piąty Rząd',1900],['Zuzia Zbija',1950],['Kuba Kombinuje',2000],['Pola 64',2050],['Nocny Blitz',2100],['Końcówka Show',2150],['Szachownica Babci',2200],['Mistrzyni Miniatur',2250],['Szybki Szymon',2300],['Ostatnia Linia',2350],['Profesor Remisek',2400],['Złoty Laufer',2450],['Studio Figura',2500],['Wielki Fortel',2550]];
 const TT=[[2600,'GM','Grandmaster'],[2500,'M','Master'],[2350,'IM','International Master'],[2200,'FM','FIDE Master'],[2100,'CM','Candidate Master'],[1900,'HGM','Home Grandmaster'],[1600,'HM','Home Master'],[1500,'AGM','Amateur Grandmaster'],[1400,'AM','Amateur Master'],[1300,'NGM','Novice Grandmaster'],[1100,'NM','Novice Master']];
 const ttl=e=>(TT.find(t=>e>=t[0])||[])[1]||'';
 const tb=e=>{const f=document.createDocumentFragment(),t=ttl(e);if(t)f.append(el('span',t,0,'ttl'),' ');return f};
@@ -78,25 +78,69 @@ const DAYS=[2,5,8,10,12,14,15,18,20,25,30,40,50,70,100];
 const $=s=>document.querySelector(s),today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 let S={elo:800,day:0,p:[0,0,0,0,0],m:0,streak:0,best:0,last:0,t:0},ref=null,tab=0,G=null,DB=null,ME='',msg='',invite=location.hash.startsWith('#g-')?location.hash.slice(3):'';
 if(invite)tab=4;
-const LINK=window.claude||!/^http/.test(location.protocol)?'https://claude.ai/artifact/3BTFYWSyN6WV5ThBUnDRos':location.origin+location.pathname;
+const LINK=window.claude?'https://claude.ai/artifact/3BTFYWSyN6WV5ThBUnDRos':/^http/.test(location.protocol)?location.origin+location.pathname:'https://deravish.github.io/chess-sam/';
 const fresh=()=>({b:[...'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR'],w:true,c:'KQkq',ep:-1,h:0});
+// gra online bez bazy danych: przeglądarki obu graczy łączą się bezpośrednio (PeerJS / WebRTC).
+// Obie strony trzymają kopię partii i po każdym ruchu lub powrocie na stronę wyrównują ją do nowszej.
+const P2P=(()=>{const PRE='szachowapassa-',docs={};let lib=null;
+const load=()=>lib=lib||(window.Peer?Promise.resolve():['peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'].reduce((p,u)=>p.catch(()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;if(/^http/.test(u)){s.integrity='sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu1';s.crossOrigin='anonymous'}s.onload=ok;s.onerror=no;document.head.append(s)})),Promise.reject())).catch(e=>{lib=null;throw e});
+// z nieznajomym łączymy się tylko przez serwer pośredni, żeby nie ujawniać adresu IP
+const opt=priv=>{const c=window.P2CFG||{},b=c.config||peerjs.util.defaultConfig;return{...c,config:priv&&!c.any?{...b,iceTransportPolicy:'relay'}:b}};
+const open=(id,priv,tries=0)=>load().then(()=>new Promise((ok,no)=>{const p=id?new Peer(id,opt(priv)):new Peer(opt(priv));let on=false;const t=setTimeout(()=>{if(!on){p.destroy();no({type:'timeout'})}},15000);
+p.on('open',()=>{if(on)return;on=true;clearTimeout(t);ok(p)});p.on('error',e=>{if(on)return;clearTimeout(t);p.destroy();no(e)});p.on('disconnected',()=>{if(on&&!p.destroyed)setTimeout(()=>{try{if(!p.destroyed&&p.disconnected)p.reconnect()}catch(e){}},1500)})})).catch(e=>{if(e&&e.type==='unavailable-id'&&tries>0)return new Promise(r=>setTimeout(r,2500)).then(()=>open(id,priv,tries-1));throw e});
+// dane od drugiego gracza przepuszczamy tylko w znanym kształcie
+const san=d=>{const s=(v,n)=>typeof v==='string'?v.slice(0,n):'',n=(v,m)=>{v=Number(v);return v>=0&&v<=m?v:0};if(!d||typeof d!=='object')return null;const M=[];for(const m of Array.isArray(d.moves)?d.moves.slice(0,1200):[]){if(typeof m!=='string'||!/^\d{1,2},\d{1,2},[QRBN]$/.test(m))break;M.push(m)}
+return{w:s(d.w,40),b:s(d.b,40),we:n(d.we,3000),be:n(d.be,3000),wn:s(d.wn,20),bn:s(d.bn,20),wp:okp(d.wp)?d.wp:'',bp:okp(d.bp)?d.bp:'',moves:M,res:['w','b','x'].includes(d.res)?d.res:'',flag:!!d.flag,open:!!d.open,tc:n(d.tc,60),ti:n(d.ti,60),tw:n(d.tw,2e7),tb:n(d.tb,2e7),t:n(d.t,9e15),ts:n(d.ts,9e15)}};
+const mix=(a,b)=>{if(!a)return b;const x=b.moves.length>a.moves.length?b:a,y=x===a?b:a;return{...x,b:x.b||y.b,be:x.b?x.be:y.be,bn:x.b?x.bn:y.bn,bp:x.b?x.bp:y.bp,open:x.open&&y.open,res:x.res||y.res,flag:x.res?x.flag:y.flag}};
+function make1(code){const o={code,d:null,cb:null,conn:null,peer:null,host:false,dead:false,wait:[]};
+const snap=()=>({exists:!!o.d,data:()=>JSON.parse(JSON.stringify(o.d))}),tell=()=>{if(o.cb&&o.d)o.cb(snap())},
+keepIt=()=>{try{localStorage.setItem('passa_net',JSON.stringify({c:code,d:o.d}))}catch(e){}},
+send=()=>{try{if(o.conn&&o.conn.open)o.conn.send({d:o.d})}catch(e){}},
+state=()=>{const g=G;if(g&&g.net===o.api){const l=!(o.conn&&o.conn.open);if(g.lost!==l){g.lost=l;if(g.joined&&!g.over)show()}}};
+const wire=c=>{c.seen=Date.now();
+c.on('open',()=>{if(o.dead)return c.close();o.conn=c;c.seen=Date.now();if(o.d)send();state()});
+c.on('data',m=>{if(c!==o.conn||!m)return;c.seen=Date.now();if(m.p)return;const x=san(m.d);if(!x)return;const old=JSON.stringify(o.d);o.d=mix(o.d,x);if(JSON.stringify(o.d)!==old){keepIt();tell()}
+if(x.moves.length<o.d.moves.length||x.res!==o.d.res||x.b!==o.d.b)send();const w=o.wait;o.wait=[];w.forEach(f=>f(true))});
+c.on('close',()=>{if(c===o.conn){o.conn=null;state();if(!o.host)again()}});c.on('error',()=>c.close())};
+const again=()=>{if(o.dead||o.host)return;clearTimeout(o.rt);o.rt=setTimeout(link,2500)};
+const link=()=>{if(o.dead||o.conn||!o.peer||o.peer.destroyed)return;try{const c=o.peer.connect(PRE+code,{metadata:{id:who()},serialization:'json',reliable:true});if(c)wire(c);else again()}catch(e){}clearTimeout(o.rt);o.rt=setTimeout(link,7000)};
+o.beat=setInterval(()=>{const c=o.conn;if(!c)return;if(Date.now()-c.seen>11000){c.close();if(o.conn===c){o.conn=null;state();if(!o.host)again()}}else try{c.open&&c.send({p:1})}catch(e){}},3000);
+const serve=async(priv,tries)=>{o.host=true;o.peer=await open(PRE+code,priv,tries);if(o.dead)return o.peer.destroy();o.peer.on('connection',c=>{const id=c.metadata&&String(c.metadata.id);if(o.d.b&&o.d.b!==id)return c.on('open',()=>{c.send({d:o.d});setTimeout(()=>c.close(),800)});wire(c)})};
+const kill=()=>{if(o.dead)return;o.dead=true;clearInterval(o.beat);clearTimeout(o.rt);if(o.peer)o.peer.destroy();if(docs[code]===o.api)delete docs[code]};
+o.api={set:async d=>{o.d={...d};await serve(d.open,0);keepIt()},
+get:async()=>{if(o.d)return snap();try{o.peer=await open(null,o.priv)}catch(e){kill();throw e}o.peer.on('error',e=>{if(e.type==='peer-unavailable'&&!o.d){const w=o.wait;o.wait=[];w.forEach(f=>f(false))}});
+const ok=await new Promise(r=>{o.wait.push(r);setTimeout(()=>r(false),o.priv?25000:15000);link()});if(!ok){kill();return{exists:false}}return snap()},
+update:async p=>{if(!o.d)return;Object.assign(o.d,p);keepIt();send();setTimeout(tell,0)},
+onSnapshot:f=>{o.cb=f;setTimeout(()=>{tell();state()},0);return()=>{o.cb=null;setTimeout(kill,1500)}},
+back:(d,host,priv)=>{o.d=san(d);o.priv=priv;if(host)serve(priv,24).catch(()=>{});else open(null,priv).then(p=>{o.peer=p;p.on('error',()=>{});link()}).catch(()=>{})},priv:v=>{o.priv=v},kill};return o.api}
+const doc=p=>{const c=p.split('/')[1];return docs[c]=docs[c]||make1(c)};
+// losowy przeciwnik: pierwszy chętny zajmuje wspólny adres dla danego tempa, następny przysyła mu kod swojej partii
+async function seek(){const id=PRE+'kolejka-'+tc+'-'+ti;const g=G={seek:true};show();
+for(let k=0;k<4&&G===g;k++){let L=null;try{L=await open(id,true)}catch(e){if(!e||e.type!=='unavailable-id')throw e}
+if(L){if(G!==g)return L.destroy();g.off=()=>L.destroy();L.on('connection',c=>{const code=c.metadata&&String(c.metadata.code);if(!/^[A-Z0-9]{6}$/.test(code)||G!==g)return;c.close();L.destroy();doc('games/'+code).priv(true);join(code).catch(()=>{if(G===g||!G){G=null;go(seek)}})});return}
+await host(false);const h=G,p=await open(null,true);p.connect(id,{metadata:{code:h.code}});
+const got=await new Promise(r=>{const e=Date.now()+30000,f=()=>{if(G!==h)return r(true);if(h.joined)return r(true);Date.now()>e?r(false):setTimeout(f,300)};f()});p.destroy();if(got)return;h.off();G=g;show()}
+if(G===g){G=null;throw 0}}
+return{doc,seek}})();
+const NET=()=>DB||P2P,who=()=>DB?ME:(S.pid=S.pid||[...crypto.getRandomValues(new Uint8Array(9))].map(x=>x.toString(36).padStart(2,'0')).join('')),
+code6=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
 // partia online: każdy gracz mierzy czas własnym zegarem, a wynik podany przez przeciwnika jest sprawdzany
-function room(code,me,friend,back){const g={s:fresh(),name:friend?'Znajomy':'Gracz online',elo:S.elo,me,sel:-1,n:0,loss:0,seen:{},over:'',last:[],net:DB.doc('games/'+code),code,friend,moves:[],joined:false,left:null,t0:Date.now()};G=g;const my=me?'w':'b',op=me?'b':'w',old=back?S.net:null;S.net={c:code,me,f:!!friend,n:0,t0:Date.now()};save();
+function room(code,me,friend,back){const g={s:fresh(),name:friend?'Znajomy':'Gracz online',elo:S.elo,me,sel:-1,n:0,loss:0,seen:{},over:'',last:[],net:NET().doc('games/'+code),code,friend,moves:[],joined:false,left:null,t0:Date.now()};G=g;const my=me?'w':'b',op=me?'b':'w',old=back?S.net:null;S.net={c:code,me,f:!!friend,n:0,t0:Date.now()};save();
 g.off=g.net.onSnapshot(sn=>{if(G!==g||!sn.exists)return;const d=sn.data(),M=Array.isArray(d.moves)?d.moves:[],inc=(d.ti||0)*1000;g.d={...d};
-if(d.b){if(!me&&d.b!==ME){g.over='Ktoś dołączył przed Tobą.';S.net=null;return show()}if(!g.joined){g.joined=true;g.elo=Number(me?d.be:d.we)||800;g.name=String((me?d.bn:d.wn)||g.name).slice(0,20);g.photo=me?d.bp:d.wp;clearInterval(g.hb);g.t0=Date.now();g.left={w:+d.tw||0,b:+d.tb||0};
+if(d.b){if(!me&&d.b!==who()){g.over='Ktoś dołączył przed Tobą.';S.net=null;return show()}if(!g.joined){g.joined=true;g.elo=Number(me?d.be:d.we)||800;g.name=String((me?d.bn:d.wn)||g.name).slice(0,20);g.photo=me?d.bp:d.wp;clearInterval(g.hb);g.t0=Date.now();if(g.friend){const id=me?d.b:d.w;S.fr=S.fr||{};S.fr[id]={n:g.name,e:g.elo,t:Date.now()};const k=Object.keys(S.fr);if(k.length>50)delete S.fr[k.sort((a,b)=>S.fr[a].t-S.fr[b].t)[0]]}g.left={w:+d.tw||0,b:+d.tb||0};
 if(old){for(const x of M){const[f,t,p]=x.split(',');if(g.over||!legal(g.s).some(l=>l[0]==f&&l[1]==t))break;if(g.s.w===me)g.n++;play([+f,+t,p],1)}g.t0=old.n===g.moves.length?old.t0:Math.max(old.t0,Math.min(Date.now(),+d.ts||0))}nets(g)}}
 if(g.joined&&g.moves.every((m,i)=>M[i]===m))for(const x of M.slice(g.moves.length)){const[f,t,p]=x.split(',');if(g.over||g.s.w===me||!legal(g.s).some(l=>l[0]==f&&l[1]==t))break;g.left[op]=Math.min(+d['t'+op]||0,g.left[op]+inc);g.t0=Date.now();play([+f,+t,p]);nets(g)}
 if(d.res&&d.res!=='x'&&!g.over&&g.joined){if(d.res===op){if(g.moves.length>1||d.flag){g.why=d.flag?'czas':'poddanie';finish(1)}else{g.over='Przeciwnik wyszedł.';S.net=null;save()}}
 else if(d.flag&&netLeft(g,my)<4000){g.why='czas';finish(0)}}
 show()},()=>{g.over='Brak połączenia z grą.';show()})}
 const netLeft=(g,k)=>g.left[k]-((g.s.w?'w':'b')===k&&!g.over?Date.now()-g.t0:0),nets=g=>{if(!g.over&&S.net){S.net.n=g.moves.length;S.net.t0=g.t0;save()}};
-async function host(friend){const code=Math.random().toString(36).slice(2,7).toUpperCase();
-await DB.doc('games/'+code).set({w:ME,we:S.elo,wn:friend?S.name||'':'',wp:friend?S.photo||'':'',b:'',be:0,moves:[],res:'',open:!friend,t:Date.now(),tc,ti,tw:tc*6e4,tb:tc*6e4,ts:0});room(code,true,friend);const g=G;if(!friend)g.hb=setInterval(()=>g.net.update({t:Date.now()}).catch(()=>{}),15000)}
-async function join(code){const r=DB.doc('games/'+code),sn=await r.get(),d=sn.exists&&sn.data();if(!d||d.res||d.b||d.w===ME)throw 0;await r.update({b:ME,be:S.elo,bn:d.open?'':S.name||'',bp:d.open?'':S.photo||'',open:false,ts:Date.now()});room(code,false,!d.open)}
-async function rejoin(){const o=S.net,sn=await DB.doc('games/'+o.c).get(),d=sn.exists&&sn.data();if(!d||d.res==='x'||Date.now()-d.t>108e5||(!d.b&&!o.f)){S.net=null;save();show();return}room(o.c,o.me,o.f,true);show()}
-async function find(){const q=await DB.collection('games').where('open','==',true).get();
+async function host(friend){const code=code6();
+await NET().doc('games/'+code).set({w:who(),we:S.elo,wn:friend?S.name||'':'',wp:friend?S.photo||'':'',b:'',be:0,moves:[],res:'',open:!friend,t:Date.now(),tc,ti,tw:tc*6e4,tb:tc*6e4,ts:0});room(code,true,friend);const g=G;if(!friend)g.hb=setInterval(()=>g.net.update({t:Date.now()}).catch(()=>{}),15000)}
+async function join(code){const r=NET().doc('games/'+code),sn=await r.get(),d=sn.exists&&sn.data();if(!d||d.res||d.b||d.w===who()){if(!DB)r.kill&&r.kill();throw 0}await r.update({b:who(),be:S.elo,bn:d.open?'':S.name||'',bp:d.open?'':S.photo||'',open:false,ts:Date.now()});room(code,false,!d.open)}
+async function rejoin(){const o=S.net;if(!DB){let v=null;try{v=JSON.parse(localStorage.getItem('passa_net'))}catch(e){}if(!v||v.c!==o.c||!v.d){S.net=null;save();throw 0}P2P.doc('games/'+o.c).back(v.d,o.me,!o.f)}const sn=await NET().doc('games/'+o.c).get(),d=sn.exists&&sn.data();if(!d||d.res==='x'||Date.now()-d.t>108e5||(!d.b&&!o.f)){S.net=null;save();show();return}room(o.c,o.me,o.f,true);show()}
+async function find(){if(!DB)return P2P.seek();const q=await DB.collection('games').where('open','==',true).get();
 for(const x of q.docs){const d=x.data();if(d.w!==ME&&d.tc===tc&&(d.ti||0)===ti&&!d.res&&Date.now()-d.t<40000)try{return await join(x.id)}catch(e){}}await host(false)}
-function go(fn){if(!DB){msg='Gra online działa w wersji w Claude, po zalogowaniu.';return show()}msg='Łączę…';show();fn().then(()=>{msg=''}).catch(()=>{msg='Nie udało się. Sprawdź kod i czy masz prawo edycji tej strony.';show()})}
+function go(fn){if(!DB&&window.claude){msg='Gra online działa w wersji w Claude, po zalogowaniu.';return show()}msg='Łączę…';show();fn().then(()=>{msg=''}).catch(()=>{msg=DB?'Nie udało się. Sprawdź kod i czy masz prawo edycji tej strony.':'Nie udało się połączyć. Sprawdź internet i kod oraz czy znajomy ma otwartą grę.';show()})}
 function quit(){const g=G;if(!g.over){g.net.update(g.joined?{res:g.me?'w':'b'}:{res:'x',open:false}).catch(()=>{});if(g.joined&&g.n){g.why='poddanie';finish(0);return show()}}g.off();clearInterval(g.hb);G=null;S.net=null;save();show()}
 try{Object.assign(S,JSON.parse(localStorage.getItem('passa')))}catch(e){}
 const ok={ls:null,idb:null,db:null};try{localStorage.setItem('passa_p','1');ok.ls=1}catch(e){ok.ls=0}
@@ -107,8 +151,9 @@ function save(){S.t=Date.now();pub();try{localStorage.setItem('passa',JSON.strin
 idb('put',JSON.parse(JSON.stringify(S))).then(()=>{ok.idb=1}).catch(()=>{ok.idb=0});
 if(ref)ref.set(S).then(()=>{ok.db=1}).catch(()=>{ok.db=0})}
 // kod zapisu bywa od kogoś innego, więc przepuszczamy tylko znane pola we właściwych granicach
-function clean(o){const n=(v,a,b,d)=>{v=Math.round(Number(v));return v>=a&&v<=b?v:d},t=(v,l)=>typeof v==='string'?v.slice(0,l):'',A=(v,l)=>Array.isArray(v)?v.slice(0,l):[],r={elo:n(o.elo,100,3000,800),day:n(o.day,0,1e6,0),streak:n(o.streak,0,1e5,0),best:n(o.best,0,1e5,0),last:n(o.last,0,1e6,0),lv:n(o.lv,0,1e5,0),t:Date.now(),name:t(o.name,16),lang:['pl','en','es','ko','ar'].includes(o.lang)?o.lang:'pl',home:n(o.home,0,2,0),tut:n(o.tut,0,1,0),snd:n(o.snd,0,1,1),th:n(o.th,0,TH.length-1,0),ps:n(o.ps,0,SK.length+1,0),d3:n(o.d3,0,1,1),tc:n(o.tc,1,60,5),ti:n(o.ti,0,6,0),rk:n(o.rk,0,1,0),coach:t(o.coach,30),op:{},al:{},hs:[]};
+function clean(o){const n=(v,a,b,d)=>{v=Math.round(Number(v));return v>=a&&v<=b?v:d},t=(v,l)=>typeof v==='string'?v.slice(0,l):'',A=(v,l)=>Array.isArray(v)?v.slice(0,l):[],r={elo:n(o.elo,100,3000,800),day:n(o.day,0,1e6,0),streak:n(o.streak,0,1e5,0),best:n(o.best,0,1e5,0),last:n(o.last,0,1e6,0),lv:n(o.lv,0,1e5,0),t:Date.now(),name:t(o.name,16),lang:['pl','en','es','ko','ar'].includes(o.lang)?o.lang:'pl',home:n(o.home,0,2,0),tut:n(o.tut,0,1,0),snd:n(o.snd,0,1,1),th:n(o.th,0,TH.length-1,0),ps:n(o.ps,0,SK.length+1,0),d3:n(o.d3,0,1,1),tc:n(o.tc,1,60,5),ti:n(o.ti,0,6,0),rk:n(o.rk,0,1,0),coach:t(o.coach,30),fr:{},op:{},al:{},hs:[]};
 if(o.z&&typeof o.z==='object')r.z={d:n(o.z.d,0,1e6,0),a:[0,1,2].map(i=>n(A(o.z.a,3)[i],0,1,0)),l:n(o.z.l,0,1e5,0)};
+if(o.fr&&typeof o.fr==='object')for(const k of Object.keys(o.fr).slice(0,50)){const x=o.fr[k];if(x&&/^[\w-]{1,40}$/.test(k)&&k!=='__proto__')r.fr[k]={n:t(x.n,20)||'?',e:n(x.e,0,3000,800),t:n(x.t,0,9e15,0)}}
 if(o.op&&typeof o.op==='object')for(let i=0;i<100;i++){const v=n(o.op[i],1,3,0);if(v)r.op[i]=v}
 if(o.al&&typeof o.al==='object')for(const k of SK)if(o.al[k.id])r.al[k.id]=k.pn.map((_,i)=>n(A(o.al[k.id],8)[i],0,1e6,0));
 if(o.st&&typeof o.st==='object'){r.st={};for(const k of['g','w','l','d','hi','best','sol'])r.st[k]=n(o.st[k],0,1e7,0);r.st.h=A(o.st.h,60).map(x=>n(x,100,3000,800));if(!r.st.h.length)r.st.h=[r.elo]}
@@ -132,7 +177,7 @@ function openPuzzle(i){const k=kind(Math.min(i,2)),s=puzzle(i<3?today()*3+i:toda
 function solve(i){const g=G,s=g.s;if(g.over||s.w!==g.me)return;const m=g.sel>=0&&legal(s).find(x=>x[0]===g.sel&&x[1]===i);
 if(!m){g.sel=own(s.b[i],g.me)?i:-1;return show()}
 const n=make(s,[m[0],m[1]]);g.sel=-1;
-if(check(n,n.w)&&!legal(n).length){g.s=n;g.last=m;g.over='Dobrze! Mat.';roll();if(g.puz<3)S.z.a[g.puz]=1;ST().sol++;if(S.z.a.every(x=>x)&&S.last!==S.day){S.lv=(S.lv||0)+1;S.streak++;S.last=S.day;S.best=Math.max(S.best,S.streak)}save()}
+if(check(n,n.w)&&!legal(n).length){g.s=n;g.last=m;roll();g.fail=!g.hearts;g.over=g.fail?'Mat! Aby zaliczyć zadanie, rozwiąż je jeszcze raz.':'Dobrze! Mat.';if(g.fail)return show();if(g.puz<3)S.z.a[g.puz]=1;ST().sol++;if(S.z.a.every(x=>x)&&S.last!==S.day){S.lv=(S.lv||0)+1;/* po dniu przerwy passa jest uratowana, ale rośnie tylko dzień po dniu */if(!S.streak||S.last===S.day-1)S.streak++;S.last=S.day;S.best=Math.max(S.best,S.streak)}save()}
 else if(g.k===2&&forces(s,m)){g.k=1;g.s=n;g.last=m;setTimeout(()=>{if(G!==g)return;const r=legal(g.s),x=r[Math.random()*r.length|0];g.s=make(g.s,x);g.last=x;show()},600)}
 else{g.hearts=Math.max(0,g.hearts-1);if(!g.hearts)g.sel=(g.k===1?mates(s):legal(s).filter(x=>forces(s,x)))[0][0]}show()}
 // silnik
@@ -343,7 +388,7 @@ const nota=e=>{const p=e.st.b[e.m[0]].toUpperCase(),q=x=>'abcdefgh'[x&7]+(8-(x>>
 function undo(){const g=G;if(g.over||g.net||g.s.w!==g.me||!g.log||!g.log.some(e=>e.st.w===g.me))return;while(g.log.length){const e=g.log.pop();g.s=e.st;if(e.st.w===g.me)break}g.last=[];g.arrow=null;g.assist=true;g.n=Math.max(0,g.n-1);g.seen={};keep();show()}
 function hint(){const g=G;if(g.over||g.s.w!==g.me)return;g.log=g.log||[];if(!g.coach){S.elo=Math.max(100,S.elo-2);save()}const n=g.log.length;brain({k:'r',s:g.s,h:past(g),ms:700,D:12}).then(r=>{if(G===g&&g.log.length===n){g.arrow=r.b.slice(0,2);show()}})}
 const ACH=[['Pierwsza wygrana',()=>ST().w>=1],['10 wygranych',()=>ST().w>=10],['Pokonany mistrz',()=>ST().hi>=1000],['Pokonany arcymistrz',()=>ST().hi>=2200],['Pokonany bóg',()=>ST().hi>=3000],['Passa 3 dni',()=>S.best>=3],['Passa 7 dni',()=>S.best>=7],['Passa 30 dni',()=>S.best>=30],['Elo 1000',()=>ST().best>=1000],['Elo 1500',()=>ST().best>=1500],['Pierwszy mat',()=>ST().sol>=1]];
-function ytTab(v){v.append(el('h2','YouTuberzy (+20 / −35)'),el('p','Siła botów jest wymyślona.'));YT.forEach(y=>{const b=el('button','Graj',()=>{start(y[0],y[1]);G.yt=true;show()});row(v,`${y[0]} · ${y[1]}`,b);v.lastChild.insertAdjacentHTML('afterbegin',face(y[0]))})}
+function ytTab(v){v.append(el('h2','YouTuberzy (+20 / −35)'),el('p','Kanały i ich siła są wymyślone.'));YT.forEach(y=>{const b=el('button','Graj',()=>{start(y[0],y[1]);G.yt=true;show()});row(v,`${y[0]} · ${y[1]}`,b);v.lastChild.insertAdjacentHTML('afterbegin',face(y[0]))})}
 function hist(v){v.append(el('h2','Historia partii'));const H=S.hs||[];if(!H.length){v.append(el('p','Brak zapisanych partii.'));return}
 H.forEach(h=>{const dt=new Date(h.t),r=el('div','',0,'row'),sp=el('span','');sp.append(`${dt.getDate()}.${dt.getMonth()+1} `,tb(h.e),`${h.n} (${h.e}) \u00b7 ${h.r===1?'Wygrana':h.r===0?'Przegrana':'Remis'} ${h.d>0?'+':''}${h.d}`);r.append(sp,el('button','Powt\u00f3rka',()=>replayH(h)));v.append(r)})}
 function replayH(h){let s=fresh();const log=[];for(const m of h.m){const pre=s;log.push({st:pre,m,cap:pre.b[m[1]]!=='.'||(pre.b[m[0]].toUpperCase()==='P'&&m[1]===pre.ep)});s=make(s,m)}
@@ -352,7 +397,7 @@ function pct(t){const g=t.g||0,w=g?Math.round(t.w*100/g):0,l=g?Math.round(t.l*10
 x.innerHTML=`<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;background:#8884"><i style="width:${w}%;background:#3fa34d"></i><i style="width:${d}%;background:#8a8f94"></i><i style="width:${l}%;background:#c93c3c"></i></div>`;
 x.append(el('p',`Wygrane: ${w}% \u00b7 Przegrane: ${l}% \u00b7 Remisy: ${d}%`));return x}
 async function rankTab(v){v.append(el('h2','Ranking'));
-if(!DB){v.append(el('p','Ranking jest dostępny w wersji w Claude, po zalogowaniu.'));return}
+if(!DB){const L=[{n:S.name||'Ty',e:S.elo,me:1},...Object.values(S.fr||{})].sort((a,b)=>b.e-a.e);v.append(el('p','Tu są znajomi, z którymi grasz online, z Elo z ostatniej wspólnej partii.'));L.forEach((p,i)=>{const r=el('div','',0,p.me?'row rem':'row'),sp=el('span','');sp.append(`${i+1}. `,tb(p.e),el('span',`${p.n} (${p.e})`,0,p.me&&!S.name?'':'nt'));r.append(sp);v.append(r)});if(L.length<2)v.append(el('p','Zagraj ze znajomym, a pojawi się tutaj.'));return}
 if(!S.rk)v.append(el('p','Twoje imię i Elo będą widoczne dla innych graczy.'),el('button','Dołącz do rankingu',()=>{S.rk=1;pubK='';save();show()},'big'));
 const box=el('div','');v.append(box);
 try{const q=await DB.collection('board').limit(200).get();if(tab!==9||G||!box.isConnected)return;
@@ -374,7 +419,7 @@ show()}
 function opAfter(g){if(g.i>=g.u.length)return opDone(g);setTimeout(()=>{if(G!==g)return;const e=g.u[g.i];g.s=make(g.s,e);g.last=e;g.anim=e;g.i++;snd('m');if(g.i>=g.u.length)opDone(g);else g.msg='';show()},450)}
 function opDone(g){const st=g.mis===0?3:g.mis<=2?2:1;S.op=S.op||{};S.op[g.k]=Math.max(S.op[g.k]||0,st);save();g.over='Linia opanowana! '+'\u2605'.repeat(st);g.arrow=null;snd('win')}
 function opHint(){const g=G;if(g.over||g.s.w!==g.me)return;g.mis++;g.arrow=g.u[g.i].slice(0,2);show()}
-function coachTab(v){const cur=COACH.find(c=>c[0]===S.coach)||COACH.find(c=>c[0]==='GothamChez'),lab=c=>c[1]>=3000?'2900+':c[1];
+function coachTab(v){const cur=COACH.find(c=>c[0]===S.coach)||COACH.find(c=>c[0]==='Trener Gambit'),lab=c=>c[1]>=3000?'2900+':c[1];
 v.append(el('h2','Trenerzy'),el('p','Trening: Elo bez zmian. Trener ocenia Twoje ruchy, a podpowiedzi są darmowe.'),el('b','Twój trener'));
 const top=el('div','',0,'row rem');top.append(avatar(null,cur[0]),el('span',`${cur[0]} · ${lab(cur)}`),el('button','Graj z trenerem',()=>guard(()=>{start0(cur[0],cur[1]);G.coach=true;keep();show()})));v.append(top,el('h2','Wszyscy trenerzy'));
 COACH.forEach((c,i)=>{const on=c[0]===cur[0],b=el('button',on?'✓':'Wybierz',()=>{S.coach=c[0];save();show()},on?'on':'');row(v,`${i+1}. ${c[0]} · ${lab(c)}`,b);v.lastChild.insertAdjacentHTML('afterbegin',face(c[0]))})}
@@ -436,7 +481,7 @@ o.append(b[0],bar,b[1]);document.body.append(o);tick()}
 const NAMES='Bip Zgrzyt Trybik Śrubka Kabelek Bolt Pixel Iskra Dioda Chip Tłoczek Radar Turbo Neon Kwant Laser Cyber Wektor Procek Tytan Nova Orion Atlas Feniks Kosmos Omega'.split(' ');
 function icon(i){const r=2+i%3*.7,d=`style="animation-delay:-${i*.37%2}s"`;return`<svg class="av" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="hsl(${i*53%360},55%,38%)"/><g class="head" ${d}><path d="M20 12V6" stroke="#fff" stroke-width="2"/><circle cx="20" cy="6" r="2.5" fill="#ffd54a"/><rect x="8" y="11" width="24" height="22" rx="${2+i%4*3}" fill="#fff"/><g class="eye" fill="#14251d" ${d}><circle cx="15" cy="20" r="${r}"/><circle cx="25" cy="20" r="${r}"/></g><path d="${['M14 27h12','M14 26q6 6 12 0','M14 28l3-3 3 3 3-3 3 3','M17 27a3 2 0 1 0 6 0a3 2 0 1 0-6 0'][i%4]}" fill="none" stroke="#14251d" stroke-width="1.6"/></g></svg>`}
 // ikony graczy
-const FL='🇻🇳 🇺🇸 🇮🇳 🇵🇱 🇩🇪 🇮🇳 🇺🇿 🇳🇱 🇫🇷 🇺🇸 🇨🇳 🇺🇿 🇺🇸 🇺🇸 🇳🇴 👑'.split(' ');
+const FL='🏰 🍴 🧱 📌 ⚡ 🎩 🌸 🧊 🌪️ 🧭 🔥 🥊 🌀 🔮 ⛈️ 👑'.split(' ');
 function face(name){const b=NAMES.indexOf(name);if(b>=0)return icon(b);const ci=COACH.findIndex(c=>c[0]===name);if(ci>=0)return`<svg class="av" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="hsl(${150+ci*14},40%,28%)"/><g class="head" fill="#fff"><circle cx="20" cy="15" r="8"/><path d="M7 40q1-16 13-16t13 16z"/></g><rect x="1" y="1" width="12" height="11" rx="3" fill="#2e9d57"/><text x="7" y="9.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text></svg>`;const yi=YT.findIndex(y=>y[0]===name);if(yi>=0){const ini=name.split(' ').map(w=>w[0]).join('').slice(0,2);return`<svg class="av" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="hsl(${yi*41%360},50%,32%)"/><g class="head" fill="#fff"><circle cx="20" cy="15" r="8"/><path d="M7 40q1-16 13-16t13 16z"/></g><text x="20" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#14251d">${ini}</text><rect x="1" y="1" width="15" height="10" rx="3" fill="#e52d27"/><path d="M6 3.5v5l5-2.5z" fill="#fff"/></svg>`}const i=GM.findIndex(g=>g[0]===name),ini=i<0?'':name.replace(/Legenda: |\(.*\)/g,'').trim().split(' ').map(w=>w[0]).join('');
 return`<svg class="av" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="${i<0?'#5b6b63':`hsl(${i*67%360},45%,34%)`}"/><g class="head" fill="#fff"><circle cx="20" cy="15" r="8"/><path d="M7 40q1-16 13-16t13 16z"/></g>`+(i<0?'':`<text x="20" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#14251d">${ini}</text><rect x="1" y="1" width="14" height="9" rx="2" fill="#b3261e"/><text x="8" y="8" text-anchor="middle" font-size="7" font-weight="700" fill="#fff">GM</text><text x="32" y="10" text-anchor="middle" font-size="10">${FL[i]}</text>`)+'</svg>'}
 // widoki
@@ -485,7 +530,7 @@ czeka!|is waiting!
 Do zobaczenia jutro.|See you tomorrow.
 Zostało zadań|Puzzles left
 Zrób|Do it
-Prawdziwi arcymistrzowie|Real grandmasters
+Wielcy arcymistrzowie|Great grandmasters
 Nowicjusz|Novice
 Amator|Amateur
 Mistrz|Master
@@ -563,7 +608,7 @@ Zapisz|Save
 Zdjęcie|Photo
 Usuń zdjęcie|Remove photo
 Samouczek|Tutorial`.split('\n').map(x=>x.split('|')));
-const K=Object.keys(D),P2=["Witaj w Szachowej Passie!", "Graj z botami, zdobywaj Elo, odblokowuj arcymistrzów i buduj passę.", "Jak ruszać figurą", "Dotknij swojej figury, a pojawią się kropki na polach, na które możesz ją przesunąć. Dotknij takiej kropki, aby wykonać ruch.", "Jak chodzą figury", "Pionek: do przodu o 1 pole, bije ukośnie. Skoczek: litera L. Goniec: po skosach. Wieża: prosto. Hetman: prosto i po skosach. Król: o 1 pole.", "Cel gry", "Postaw króla przeciwnika w szachu tak, by nie mógł się obronić. To jest mat. Roszada: przesuń króla o 2 pola.", "Elo i boty", "Wybierz bota od 100 do 3000 Elo. Wygrana daje od +5 do +50, a przegrana odbiera od −15 do −40. Remis: 0. Swoje Elo sprawdzisz w teście Elo.", "Zadania i passa", "Rozwiąż 3 zadania dziennie, aby dostać 1 dzień passy. Za długą passę odblokujesz prawdziwych arcymistrzów.", "Znajomi i zegar", "Zagraj ze znajomym lub online w tempie od 1 minuty do 1 godziny (z dodatkiem czasu). Zegar na cały ekran przyda się przy grze na żywo.", "Wstecz", "Dalej", "Zaczynamy!", "Pomiń"],X={},X2={},LI={es:0,ko:1,ar:2};
+const K=Object.keys(D),P2=["Witaj w Szachowej Passie!", "Graj z botami, zdobywaj Elo, odblokowuj arcymistrzów i buduj passę.", "Jak ruszać figurą", "Dotknij swojej figury, a pojawią się kropki na polach, na które możesz ją przesunąć. Dotknij takiej kropki, aby wykonać ruch.", "Jak chodzą figury", "Pionek: do przodu o 1 pole, bije ukośnie. Skoczek: litera L. Goniec: po skosach. Wieża: prosto. Hetman: prosto i po skosach. Król: o 1 pole.", "Cel gry", "Postaw króla przeciwnika w szachu tak, by nie mógł się obronić. To jest mat. Roszada: przesuń króla o 2 pola.", "Elo i boty", "Wybierz bota od 100 do 3000 Elo. Wygrana daje od +5 do +50, a przegrana odbiera od −15 do −40. Remis: 0. Swoje Elo sprawdzisz w teście Elo.", "Zadania i passa", "Rozwiąż 3 zadania dziennie, aby dostać 1 dzień passy. Za długą passę odblokujesz wielkich arcymistrzów.", "Znajomi i zegar", "Zagraj ze znajomym lub online w tempie od 1 minuty do 1 godziny (z dodatkiem czasu). Zegar na cały ekran przyda się przy grze na żywo.", "Wstecz", "Dalej", "Zaczynamy!", "Pomiń"],X={},X2={},LI={es:0,ko:1,ar:2};
 `Tu Elo|내 Elo|تصنيفك
 racha|연속|السلسلة
 días|일|أيام
@@ -585,7 +630,7 @@ No|아니요|لا
 Hasta mañana.|내일 만나요.|إلى اللقاء غدًا.
 Problemas restantes|남은 퍼즐|الألغاز المتبقية
 Hazlo|하기|ابدأ
-Grandes maestros reales|실제 그랜드마스터|أساتذة كبار حقيقيون
+Grandes leyendas|위대한 그랜드마스터|أساتذة كبار عظماء
 Novato|초보|مبتدئ
 Aficionado|아마추어|هاوٍ
 Maestro|마스터|أستاذ
@@ -674,7 +719,7 @@ Ataca al rey rival para que no pueda escapar. Eso es jaque mate. Enroque: mueve 
 Elo y bots|Elo와 봇|التصنيف والروبوتات
 Elige un bot de 100 a 3000 Elo. Ganar da de +5 a +50 y perder resta de −15 a −40. Tablas: 0. Comprueba tu Elo en el test de Elo.|100~3000 Elo의 봇을 고르세요. 승리하면 +5에서 +50, 패배하면 −15에서 −40이에요. 무승부는 0. Elo 테스트로 내 Elo를 확인하세요.|اختر روبوتًا من 100 إلى 3000 Elo. الفوز يمنح من +5 إلى +50 والخسارة تخصم من −15 إلى −40. التعادل: 0. اعرف تصنيفك في اختبار Elo.
 Problemas y racha|퍼즐과 연속 기록|الألغاز والسلسلة
-Resuelve 3 problemas al día para ganar 1 día de racha. Las rachas largas desbloquean grandes maestros reales.|하루 3개의 퍼즐을 풀면 연속 기록 1일을 얻어요. 오래 이어가면 실제 그랜드마스터가 해금돼요.|حلّ 3 ألغاز يوميًا لتكسب يومًا في السلسلة. السلاسل الطويلة تفتح أساتذة كبارًا حقيقيين.
+Resuelve 3 problemas al día para ganar 1 día de racha. Las rachas largas desbloquean grandes maestros.|하루 3개의 퍼즐을 풀면 연속 기록 1일을 얻어요. 오래 이어가면 위대한 그랜드마스터가 해금돼요.|حلّ 3 ألغاز يوميًا لتكسب يومًا في السلسلة. السلاسل الطويلة تفتح أساتذة كبارًا.
 Amigos y reloj|친구와 시계|الأصدقاء والساعة
 Juega con un amigo u online de 1 minuto a 1 hora (con incremento). El reloj a pantalla completa ayuda en partidas en vivo.|친구나 온라인 상대와 1분~1시간 모드로 대국하세요(증가 시간 포함). 전체 화면 시계는 실제 대국에 유용해요.|العب مع صديق أو أونلاين من دقيقة إلى ساعة (مع زيادة الوقت). الساعة بملء الشاشة مفيدة في المباريات الحية.
 Atrás|이전|السابق
@@ -711,7 +756,7 @@ Passa 30 dni|30-day streak|Racha de 30 días|30일 연속|سلسلة 30 يومً
 Pierwszy mat|First checkmate|Primer jaque mate|첫 체크메이트|أول كش مات
 Motyw|Theme|Tema|테마|السمة
 Dźwięk|Sound|Sonido|소리|الصوت`.split('\n').forEach(l=>{const p=l.split('|');X3[p[0]]=p.slice(1)});
-X3['YouTuberzy']=['YouTubers','YouTubers','유튜버','يوتيوبرز'];X3['Siła botów jest wymyślona.']=['Bot strength is made up.','La fuerza de los bots es inventada.','봇의 실력은 가상이에요.','قوة الروبوتات خيالية.'];
+X3['YouTuberzy']=['YouTubers','YouTubers','유튜버','يوتيوبرز'];X3['Kanały i ich siła są wymyślone.']=['The channels and their strength are made up.','Los canales y su fuerza son inventados.','채널과 실력은 모두 가상이에요.','القنوات وقوتها خيالية.'];
 X3['Tytuły']=['Titles','Títulos','칭호','الألقاب'];
 X3['Historia partii']=['Game history','Historial de partidas','대국 기록','سجل المباريات'];X3['Brak zapisanych partii.']=['No saved games yet.','Aún no hay partidas guardadas.','저장된 대국이 없어요.','لا توجد مباريات محفوظة بعد.'];
 X3['Tryb gry']=['Game mode','Modo de juego','게임 모드','وضع اللعب'];X3['Bez czasu']=['Untimed','Sin tiempo','시간 제한 없음','بدون وقت'];X3['Na czas']=['Timed','Con tiempo','시간제','بالوقت'];
@@ -771,7 +816,17 @@ Nowa partia oznacza poddanie tamtej.|Starting a new game means resigning that on
 Poddaj i zacznij nową|Resign and start a new one|Rendirse y empezar otra|기권하고 새로 시작|استسلم وابدأ جديدة
 Za wygraną|Win|Victoria|승리|الفوز
 Za przegraną|Loss|Derrota|패배|الخسارة
-Widok|View|Vista|보기|العرض`.split('\n').forEach(l=>{const p=l.split('|');X3[p[0]]=p.slice(1)});
+Widok|View|Vista|보기|العرض
+Szukam przeciwnika…|Looking for an opponent…|Buscando rival…|상대를 찾는 중…|جارٍ البحث عن خصم…
+Zostaw tę stronę otwartą. Zagrasz z pierwszą osobą, która wybierze to samo tempo.|Keep this page open. You will play the first person who picks the same time control.|Deja esta página abierta. Jugarás con la primera persona que elija el mismo ritmo.|이 페이지를 열어 두세요. 같은 시간 설정을 고른 첫 번째 사람과 두게 돼요.|أبقِ هذه الصفحة مفتوحة. ستلعب مع أول شخص يختار نفس وقت اللعب.
+Przeciwnik się rozłączył. Czekam na jego powrót…|Your opponent disconnected. Waiting for them to return…|Tu rival se desconectó. Esperando a que vuelva…|상대의 연결이 끊겼어요. 돌아오기를 기다리는 중…|انقطع اتصال الخصم. بانتظار عودته…
+Nie udało się połączyć. Sprawdź internet i kod oraz czy znajomy ma otwartą grę.|Could not connect. Check your internet, the code, and that your friend has the game open.|No se pudo conectar. Revisa internet, el código y que tu amigo tenga el juego abierto.|연결하지 못했어요. 인터넷과 코드, 친구가 게임을 열어 두었는지 확인하세요.|تعذّر الاتصال. تحقق من الإنترنت والرمز ومن أن صديقك فتح اللعبة.
+Wyślij znajomemu zaproszenie i nie zamykaj gry. Losowy przeciwnik nie zobaczy Twojego imienia ani zdjęcia.|Send your friend an invite and keep the game open. A random opponent will not see your name or photo.|Envía una invitación a tu amigo y deja el juego abierto. Un rival aleatorio no verá tu nombre ni tu foto.|친구에게 초대를 보내고 게임을 열어 두세요. 무작위 상대는 이름이나 사진을 볼 수 없어요.|أرسل دعوة إلى صديقك وأبقِ اللعبة مفتوحة. لن يرى الخصم العشوائي اسمك أو صورتك.
+Wyślij zaproszenie|Send invite|Enviar invitación|초대 보내기|إرسال الدعوة
+Tu są znajomi, z którymi grasz online, z Elo z ostatniej wspólnej partii.|Friends you play online appear here, with their Elo from your last game together.|Aquí están los amigos con los que juegas online, con su Elo de la última partida juntos.|온라인으로 함께 둔 친구들이 마지막 대국 때의 Elo와 함께 표시돼요.|هنا أصدقاؤك الذين تلعب معهم أونلاين مع تصنيفهم في آخر مباراة بينكم.
+Zagraj ze znajomym, a pojawi się tutaj.|Play a friend and they will appear here.|Juega con un amigo y aparecerá aquí.|친구와 대국하면 여기에 나타나요.|العب مع صديق وسيظهر هنا.
+Mat! Aby zaliczyć zadanie, rozwiąż je jeszcze raz.|Checkmate! To complete the puzzle, solve it once more.|¡Mate! Para completar el problema, resuélvelo otra vez.|체크메이트! 퍼즐을 완료하려면 한 번 더 풀어 보세요.|كش مات! لإكمال اللغز حلّه مرة أخرى.
+Jeszcze raz|Try again|Otra vez|다시 풀기|مرة أخرى`.split('\n').forEach(l=>{const p=l.split('|');X3[p[0]]=p.slice(1)});
 const RE=new RegExp('(^|[^A-Za-zÀ-ž])('+K.concat(P2,Object.keys(X3)).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-zÀ-ž])','g');
 const tr=s=>{const l=S.lang;if(!l||l==='pl')return s;return s.replace(RE,(m,a,k)=>{const x=X3[k]?X3[k][{en:0,es:1,ko:2,ar:3}[l]]:l==='en'?D[k]:(X[k]||X2[k]||[])[LI[l]]||D[k];return x?a+x:m})};
 const okp=p=>typeof p==='string'&&p.length<20000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
@@ -780,7 +835,7 @@ const lb=el('button','',()=>{if(!G){tab=6;show()}});$('h1').after(lb);
 function settings(v){v.append(el('h2','Ustawienia'),el('b','Język'));const g=el('div','',0,'g');g.style.gridTemplateColumns='repeat(3,1fr)';
 for(const[c,n]of[['pl','Polski'],['en','English'],['es','Español'],['ko','한국어'],['ar','العربية']])g.append(el('button',n,()=>{S.lang=c;save();show()},(S.lang||'pl')===c?'on':''));
 const nm=el('input','');nm.value=S.name||'';nm.maxLength=16;nm.oninput=()=>{S.name=nm.value.trim().slice(0,16)};nm.placeholder='Twoje imię';const pv=el('div','');pv.append(avatar(S.photo,'Ty'));
-const cd=el('input','');cd.value=btoa(unescape(encodeURIComponent(JSON.stringify({...S,photo:'',g:null,net:null}))));const st=x=>x?'✓':x===0?'✗':'…';
+const cd=el('input','');cd.value=btoa(unescape(encodeURIComponent(JSON.stringify({...S,photo:'',g:null,net:null,pid:undefined}))));const st=x=>x?'✓':x===0?'✗':'…';
 const tw=el('div','',0,'g');tw.style.gridTemplateColumns='repeat(5,1fr)';TH.forEach((t,i)=>{const b=el('button','',()=>{S.th=i;save();show()},(S.th||0)===i?'on sw':'sw');b.style.background=`linear-gradient(135deg,${t[0]} 50%,${t[1]} 50%)`;tw.append(b)});
 tw.style.gridTemplateColumns='repeat(4,1fr)';const pw=el('div','',0,'g');pw.style.gridTemplateColumns='repeat(5,1fr)';[['♞',0],['♘',1],...SK.map((k,i)=>[pic(i,'N'),i+2])].forEach(([n,i])=>{const b=el('button',i<2?n:'',()=>{S.ps=i;if(i>1)S.th=SK[i-2].th;save();show()},(S.ps||0)===i?'on':'');if(i>1){b.innerHTML=n;b.style.padding='2px';b.firstChild.style.cssText+=';width:36px;height:36px;display:block;margin:auto'}pw.append(b)});
 const sb=el('button',S.snd===0?'🔇':'🔊',()=>{S.snd=S.snd===0?1:0;save();show()});
@@ -793,7 +848,7 @@ function tutorial(i=0){const T=(a,b)=>S.lang==='en'?b:a,st=[
 ['♞',T('Jak chodzą figury','How pieces move'),T('Pionek: do przodu o 1 pole, bije ukośnie. Skoczek: litera L. Goniec: po skosach. Wieża: prosto. Hetman: prosto i po skosach. Król: o 1 pole.','Pawn: forward 1, captures diagonally. Knight: an L shape. Bishop: diagonals. Rook: straight. Queen: straight and diagonal. King: 1 square.')],
 ['🏁',T('Cel gry','Goal'),T('Postaw króla przeciwnika w szachu tak, by nie mógł się obronić. To jest mat. Roszada: przesuń króla o 2 pola.','Attack the enemy king so it cannot escape. That is checkmate. To castle, move your king 2 squares.')],
 ['📈',T('Elo i boty','Elo and bots'),T('Wybierz bota od 100 do 3000 Elo. Wygrana daje od +5 do +50, a przegrana odbiera od −15 do −40. Remis: 0. Swoje Elo sprawdzisz w teście Elo.','Pick a bot from 100 to 3000 Elo. A win gives +5 to +50, a loss costs −15 to −40. A draw: 0. Check your Elo in the Elo test.')],
-['🔥',T('Zadania i passa','Puzzles and streak'),T('Rozwiąż 3 zadania dziennie, aby dostać 1 dzień passy. Za długą passę odblokujesz prawdziwych arcymistrzów.','Solve 3 puzzles a day to earn 1 streak day. Long streaks unlock real grandmasters.')],
+['🔥',T('Zadania i passa','Puzzles and streak'),T('Rozwiąż 3 zadania dziennie, aby dostać 1 dzień passy. Za długą passę odblokujesz wielkich arcymistrzów.','Solve 3 puzzles a day to earn 1 streak day. Long streaks unlock great grandmasters.')],
 ['⏱️',T('Znajomi i zegar','Friends and clock'),T('Zagraj ze znajomym lub online w tempie od 1 minuty do 1 godziny (z dodatkiem czasu). Zegar na cały ekran przyda się przy grze na żywo.','Play a friend or online from 1 minute to 1 hour (with time increments). The full-screen clock helps in live games.')]];
 const o=document.getElementById('tut')||el('div','',0,'tut');o.id='tut';o.textContent='';const s=st[i],end=()=>{S.tut=1;save();o.remove()},big=el('div',s[0]),nav=el('div','',0,'tn');big.style.fontSize='64px';
 nav.append(el('button',T('Wstecz','Back'),()=>tutorial(i-1)),el('button',i<st.length-1?T('Dalej','Next'):T('Zaczynamy!','Let’s go!'),i<st.length-1?()=>tutorial(i+1):()=>{o.remove();guide()},'on'));nav.firstChild.disabled=!i;
@@ -809,14 +864,15 @@ const nav=$('#nav'),v=$('#v');nav.textContent=v.textContent='';
 if(G&&G.op){const g=G,tot=g.u.length;v.append(el('h2',`${g.k+1}. ${g.name}`),el('div',`${g.me?'Graj białymi':'Graj czarnymi'} · Ruch ${Math.min(g.i,tot)}/${tot}`),el('div',g.over||g.msg||' '),board());
 const nx=el('button','Następne zadanie ▶',()=>opStart((g.k+1)%100),'big');
 v.append(el('button','Podpowiedź',opHint),' ',el('button','Wróć',()=>{G=null;tab=11;show()}));if(g.over)v.append(nx);return}
+if(G&&G.seek){v.append(el('h2','Szukam przeciwnika…'),el('p','Zostaw tę stronę otwartą. Zagrasz z pierwszą osobą, która wybierze to samo tempo.'),el('button','Wróć',()=>{const g=G;G=null;if(g.off)g.off();show()}));return}
 if(G&&G.conf){const o=S.g,fn=G.fn;v.append(el('h2','Niedokończona partia: '+o.name),el('p','Nowa partia oznacza poddanie tamtej.'),el('button','Kontynuuj',resume,'big'),el('br',''),el('button',`Poddaj i zacznij nową (−${lose(o)})`,()=>{forfeit();fn()}),' ',el('button','Wróć',()=>{G=null;show()}));return}
 if(G&&G.ask){const a=G,d=el('div','');d.append(avatar(null,a.name));v.append(d,h2t(a.elo,`${a.name} (${a.elo})`),el('p',`Za wygraną: +${gain(a)} · Za przegraną: −${lose(a)}`),el('h2','Tryb gry'));const g=el('div','',0,'g');g.style.gridTemplateColumns='1fr 1fr';
 g.append(el('button','Bez czasu',()=>go0(a)),el('button','Na czas',()=>{a.mode=1;show()},a.mode===1?'on':''));v.append(g);if(a.mode===1){v.append(el('p','Na czas: wygrana daje ×1,2 punktów Elo.'));tcPick(v,(m,i)=>goT(a,m,i))}
 v.append(el('br',''),el('button','Wróć',()=>{G=null;show()}));return}
 if(G&&G.guide){v.append(el('h2','Ćwiczenie'),el('div',G.msg||(G.step<GS.length?GS[G.step][2]:'Świetnie! Znasz podstawy. Powodzenia!')),board(),el('button',G.step<GS.length?'Pomiń':'Gotowe',()=>{G=null;S.tut=1;save();show()}));return}
-if(G&&G.puz!==undefined){v.append(el('h2',`Zadanie ${G.puz+1}: mat w ${G.type} (${G.me?'białe':'czarne'})`),el('div',G.over||(G.hearts?'❤️'.repeat(G.hearts):'Brak serc. Podpowiedź: rusz zaznaczoną figurą.')),board(),el('button','Wróć',()=>{G=null;show()}));if(G.over){const a=S.z.a.findIndex((x,j)=>!x&&j!==G.puz),n=a>=0?a:Math.max(3,G.puz+1);v.append(el('button','Następne zadanie ▶',()=>openPuzzle(n),'big'))}return}
-if(G){const d=el('div','',0,!G.over&&G.s.w!==G.me?'think':'');d.append(avatar(G.photo,G.name));v.append(d);const hd=h2t(G.test?0:G.elo,`${G.name}${G.test?'':` (${G.elo})`}`);if(G.net&&G.joined&&G.name!=='Znajomy'&&G.name!=='Gracz online')hd.classList.add('nt');v.append(hd,el('div',G.over||(G.net&&!G.joined?'Czekam na przeciwnika. Kod: '+G.code:G.n>=2?(check(G.s,G.s.w)?'Szach!':'\u00a0'):G.s.w===G.me?(check(G.s,G.me)?'Szach! Twój ruch':'Twój ruch'):G.net?'Ruch przeciwnika…':'Bot myśli…')));
-if(G.net&&G.friend&&!G.joined){const t=tr(`Zagraj ze mną w szachy: ${LINK}#g-${G.code} (kod ${G.code})`);v.append(el('p',t),el('button','Kopiuj zaproszenie',()=>navigator.clipboard?.writeText(t).catch(()=>{}),'big'))}
+if(G&&G.puz!==undefined){v.append(el('h2',`Zadanie ${G.puz+1}: mat w ${G.type} (${G.me?'białe':'czarne'})`),el('div',G.over||(G.hearts?'❤️'.repeat(G.hearts):'Brak serc. Podpowiedź: rusz zaznaczoną figurą.')),board(),el('button','Wróć',()=>{G=null;show()}));if(G.fail){v.append(' ',el('button','Jeszcze raz',()=>openPuzzle(G.puz),'big'));return}if(G.over){const a=S.z.a.findIndex((x,j)=>!x&&j!==G.puz),n=a>=0?a:Math.max(3,G.puz+1);v.append(el('button','Następne zadanie ▶',()=>openPuzzle(n),'big'))}return}
+if(G){const d=el('div','',0,!G.over&&G.s.w!==G.me?'think':'');d.append(avatar(G.photo,G.name));v.append(d);const hd=h2t(G.test?0:G.elo,`${G.name}${G.test?'':` (${G.elo})`}`);if(G.net&&G.joined&&G.name!=='Znajomy'&&G.name!=='Gracz online')hd.classList.add('nt');v.append(hd,el('div',G.over||(G.net&&!G.joined?(G.friend?'Czekam na przeciwnika. Kod: '+G.code:'Szukam przeciwnika…'):G.net&&G.lost&&!DB?'Przeciwnik się rozłączył. Czekam na jego powrót…':G.n>=2?(check(G.s,G.s.w)?'Szach!':'\u00a0'):G.s.w===G.me?(check(G.s,G.me)?'Szach! Twój ruch':'Twój ruch'):G.net?'Ruch przeciwnika…':'Bot myśli…')));
+if(G.net&&G.friend&&!G.joined){const t=tr(`Zagraj ze mną w szachy: ${LINK}#g-${G.code} (kod ${G.code})`);v.append(el('p',t),(()=>{const b=el('button',navigator.share?'Wyślij zaproszenie':'Kopiuj zaproszenie',()=>{const ok=()=>{b.textContent='✓'};if(navigator.share)navigator.share({text:t}).then(ok).catch(()=>{});else navigator.clipboard?.writeText(t).then(ok).catch(()=>{})},'big');return b})())}
 const w=board();
 if(G.net||G.tm)v.append(clk(0));v.append(w);if(G.net||G.tm)v.append(clk(1),el('br',''));const you=el('div','',0,'row');you.append(avatar(S.photo,'Ty'));const sp=el('span','');sp.append(tb(S.elo),el('b',`${S.name||'Ty'} (${S.elo})`,0,S.name?'nt':''));you.append(sp);v.append(you);tray(v);v.append(el('button',G.over||!G.n?'Wróć':G.test?'Przerwij test':'Poddaj'+(G.coach?'':' ('+(-lose(G))+')'),leave));
 if(G.coach&&G.fb)v.append(el('div',G.fb+(G.fbn?' Lepszy ruch: '+G.fbn:''),0,'rem'));
@@ -828,26 +884,27 @@ if(G.test&&!G.over&&G.n>=10&&G.s.w===G.me)v.append(' ',el('button','Oceń teraz'
 ['Boty','Mistrzowie','Misje','Test Elo','Online','Zegar'].forEach((t,i)=>nav.append(el('button',t,()=>{tab=i;show()},tab===i?'on':'')));
 nav.append(el('button','Statystyki',()=>{tab=7;show()},tab===7?'on':''));nav.append(el('button','Ranking',()=>{tab=9;show()},tab===9?'on':''));
 if(tab===0&&S.g&&!G){const d=el('div','',0,'row rem');d.append(el('span','Niedokończona partia: '+S.g.name),el('button','Kontynuuj',resume));v.append(d)}
-if((tab===0||tab===4)&&S.net&&DB&&!G){const d=el('div','',0,'row rem');d.append(el('span','Niedokończona partia: online'),el('button','Kontynuuj',()=>go(rejoin)));v.append(d)}
+if((tab===0||tab===4)&&S.net&&(DB||!window.claude)&&!G){const d=el('div','',0,'row rem');d.append(el('span','Niedokończona partia: online'),el('button','Kontynuuj',()=>go(rejoin)));v.append(d)}
 if(tab===0&&!S.home){const d=el('div','',0,'row rem');
 d.append(el('span',help?'Otwórz tę stronę w przeglądarce. iPhone: Udostępnij → „Do ekranu początkowego”. Android: menu ⋮ → „Dodaj do ekranu głównego”.':'Chcesz mieć Szachową Passę na głównym ekranie telefonu?'));
 if(help)d.append(el('button','OK',()=>{S.home=1;save();show()}));else d.append(el('button','Tak',()=>{help=true;show()}),el('button','Nie',()=>{S.home=2;save();show()}));v.append(d)}
 if(tab===0){const done=S.last===S.day,left=3-S.z.a.filter(x=>x).length,d=el('div','',0,'row rem');
 d.innerHTML=icon(0)+`<span><b>${done?'Brawo! Passa na dziś zaliczona.':!S.streak?'Zacznij passę już dziś!':S.day-S.last>1?'Passa wstrzymana! Uratuj ją!':'Hej! Twoja passa 🔥 '+S.streak+' czeka!'}</b><br>${done?'Do zobaczenia jutro.':'Zostało zadań: '+left}</span>`;
 if(!done)d.append(el('button','Zrób',()=>{tab=2;show()}));v.append(d)}
-if(tab===0)v.append(el('button','👑 Prawdziwi arcymistrzowie (top 15)',()=>{tab=1;show()},'big'));
+if(tab===0)v.append(el('button','👑 Wielcy arcymistrzowie (top 15)',()=>{tab=1;show()},'big'));
 if(tab===0)v.append(el('button','▶ YouTuberzy',()=>{tab=8;show()},'big'));
 if(tab===0)v.append(el('button','🎓 Trenerzy',()=>{tab=10;show()},'big'));
 if(tab===0)v.append(el('button','📖 Otwarcia',()=>{tab=11;show()},'big'));
 if(tab===0)v.append(el('button','🎨 Motywy figur',()=>{tab=12;show()},'big'));
 if(tab===0)for(const[n,a,z]of CAT){const g=el('div','',0,'g bots');for(const e of BOTS.filter(e=>e>=a&&e<=z)){const i=BOTS.indexOf(e),b=el('button','',()=>start(NAMES[i],e));b.innerHTML=icon(i)+`<b>${NAMES[i]}</b><br>${e}`;g.append(b)}v.append(el('h2',`${n} (+${pts(a)[0]} / −${pts(a)[1]})`),g)}
-if(tab===1){v.append(el('h2','Prawdziwi arcymistrzowie'));GM.forEach((g,i)=>{const lock=i&&S.best<DAYS[i-1],b=el('button',lock?`🔒 ${DAYS[i-1]} dni`:'Graj',()=>start(g[0],g[1]));b.disabled=!!lock;row(v,`${g[0]} · ${g[1]}`,b);v.lastChild.insertAdjacentHTML('afterbegin',face(g[0]))})}
+if(tab===1){v.append(el('h2','Wielcy arcymistrzowie'));GM.forEach((g,i)=>{const lock=i&&S.best<DAYS[i-1],b=el('button',lock?`🔒 ${DAYS[i-1]} dni`:'Graj',()=>start(g[0],g[1]));b.disabled=!!lock;row(v,`${g[0]} · ${g[1]}`,b);v.lastChild.insertAdjacentHTML('afterbegin',face(g[0]))})}
 if(tab===2){v.append(el('h2','Zadania dnia'),el('p','Rozwiąż wszystkie 3, aby dostać 1 dzień passy. Na zadanie masz 3 serca.'));S.z.a.forEach((done,i)=>row(v,`Zadanie ${i+1}: mat w ${kind(i)}`,el('button',done?'✅':'Rozwiąż',()=>openPuzzle(i))))}
 if(tab===4){const i=el('input','');i.placeholder='Kod od znajomego';i.setAttribute('aria-label','Kod zaproszenia');i.value=invite;i.oninput=()=>invite=i.value;
 const r=el('div','',0,'row');r.append(i,el('button','Dołącz',()=>go(()=>join(invite.trim().toUpperCase()))));
-tcPick(v);v.append(el('h2','Graj ze znajomym'),el('button','Stwórz zaproszenie',()=>go(()=>host(true)),'big'),r,el('h2','Graj online'),el('button','Szukaj przeciwnika',()=>go(find),'big'),el('p',msg||'Grać mogą tylko zalogowane osoby z prawem edycji tej strony.'))}
+tcPick(v);v.append(el('h2','Graj ze znajomym'),el('button','Stwórz zaproszenie',()=>go(()=>host(true)),'big'),r,el('h2','Graj online'),el('button','Szukaj przeciwnika',()=>go(find),'big'),el('p',msg||(DB||window.claude?'Grać mogą tylko zalogowane osoby z prawem edycji tej strony.':'Wyślij znajomemu zaproszenie i nie zamykaj gry. Losowy przeciwnik nie zobaczy Twojego imienia ani zdjęcia.')))}
 if(tab===3)v.append(el('h2','Sprawdź swoje Elo'),el('p','Losowe otwarcie, kolor i przeciwnik. Oceniam jakość Twoich ruchów (orientacyjnie). Po 10 ruchach możesz zakończyć ocenę. Wynik staje się Twoim Elo.'),el('button','Zacznij losową partię',()=>guard(()=>start('Losowy rywal',800,true))));
 if(tab===5)clockTab(v);if(tab===6)settings(v);if(tab===7)stats(v);if(tab===8)ytTab(v);if(tab===9)rankTab(v);if(tab===10)coachTab(v);if(tab===11)openTab(v);if(tab===12)skinTab(v)}
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#g-')&&!G){invite=location.hash.slice(3);tab=4;msg='';show()}});
 show();if('serviceWorker'in navigator&&location.protocol==='https:'&&!window.claude&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!S.tut&&!/^#g-/.test(location.hash))tutorial();
 </script>

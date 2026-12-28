@@ -19,11 +19,24 @@ Cała gra jest w pliku `index.html`. Otwórz go na GitHubie, kliknij ołówek, w
 | `index.html` | cała gra |
 | `manifest.webmanifest` | nazwa i ikona po dodaniu do ekranu telefonu |
 | `sw.js` | gra działa bez internetu |
+| `peerjs.min.js` | łączy graczy w grze online (biblioteka PeerJS, licencja MIT w `peerjs-LICENSE.txt`) |
 | `icon-192.png`, `icon-512.png` | ikona |
 | `.nojekyll` | GitHub publikuje pliki bez przerabiania |
 
-## Co działa na GitHubie
+## Gra ze znajomym
 
-Boty, zadania, otwarcia, trenerzy, test Elo, zegar, statystyki i motywy. Postęp zapisuje się w przeglądarce na danym urządzeniu. Na inne urządzenie przeniesiesz go kodem zapisu z ustawień.
+1. Wejdź w zakładkę **Online**, wybierz tempo i kliknij **Stwórz zaproszenie**.
+2. Wyślij link znajomemu i zostaw grę otwartą.
+3. Znajomy otwiera link i klika **Dołącz**.
 
-Gra online i ranking potrzebują bazy danych, więc działają tylko w wersji opublikowanej w Claude.
+Jeśli ktoś odświeży stronę, wraca do partii przyciskiem **Kontynuuj**. Możesz też zagrać z losową osobą przez **Szukaj przeciwnika**.
+
+## Jak działa gra online
+
+Nie ma bazy danych, kont ani opłat. Przeglądarki graczy łączą się ze sobą bezpośrednio, a darmowy serwer PeerJS tylko pomaga im się znaleźć.
+
+- Znajomy widzi Twoje imię, zdjęcie i Elo. Przy bezpośrednim połączeniu jego urządzenie poznaje też Twój adres IP, więc zapraszaj osoby, które znasz.
+- Losowy przeciwnik nie widzi imienia, zdjęcia ani adresu IP. Czatu nie ma.
+- Ranking pokazuje znajomych, z którymi grasz, z ich Elo z ostatniej wspólnej partii.
+
+Postęp zapisuje się w przeglądarce na danym urządzeniu. Na inne urządzenie przeniesiesz go kodem zapisu z ustawień.
